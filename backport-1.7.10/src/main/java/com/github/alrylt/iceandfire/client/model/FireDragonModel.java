@@ -30,7 +30,9 @@ public class FireDragonModel extends AnimatedGeoModel<EntityFireDragon> {
 
     @Override
     public ResourceLocation getAnimationFileLocation(EntityFireDragon entity) {
-        return new ResourceLocation(IceAndFireBackport.MODID, "animations/fire_dragon.animation.json");
+        return new ResourceLocation(
+            IceAndFireBackport.MODID,
+            "animations/fire_dragon_" + (entity.isMale() ? "male" : "female") + ".animation.json");
     }
 
     @Override

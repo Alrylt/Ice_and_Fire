@@ -92,6 +92,17 @@ def convert_model(model):
     return geometry, signatures, rotations
 
 
+def subtract_base_rotations(rotations_by_pose, base_rotations):
+    zero = [0.0, 0.0, 0.0]
+    deltas = {}
+    for pose, rotations in rotations_by_pose.items():
+        deltas[pose] = {}
+        for name, rotation in rotations.items():
+            base = base_rotations.get(name, zero)
+            deltas[pose][name] = [value - base[index] for index, value in enumerate(rotation)]
+    return deltas
+
+
 def pose_animation(rotations, loop=False, length=1.0):
     return {
         "animation_length": length,
@@ -147,14 +158,6 @@ def main():
         pose = "base_" + gender
         if pose in converted:
             write_json(assets_dir / "geo" / ("fire_dragon_" + gender + ".geo.json"), converted[pose])
-    animations = {}
-    for pose in ("ground", "hovering", "flying", "diving", "sitting", "sleeping", "swimming", "dead", "attack_tackle", "sitting_shoulder"):
-        if pose in rotations:
-            animations["animation.fire_dragon." + pose] = pose_animation(rotations[pose], pose not in ("dead", "attack_tackle"), 1.0)
-    for gender in ("male", "female"):
-        pose = "base_" + gender
-        if pose in rotations:
-            animations["animation.fire_dragon.ground_" + gender] = pose_animation(rotations[pose], True, 1.0)
     sequences = {
         "walk": (["walk1", "walk2", "walk3", "walk4"], 10, True),
         "fly": (["flight1", "flight2", "flight3", "flight4", "flight5", "flight6"], 10, True),
@@ -168,12 +171,27 @@ def main():
         "wing_blast": (["wing_blast1", "wing_blast2", "wing_blast3", "wing_blast4", "wing_blast5", "wing_blast6", "wing_blast7"], 5, False),
         "grab": (["grab1", "grab2", "grab_shake1", "grab_shake2", "grab_shake3"], 5, False),
     }
-    for name, (poses, frame_ticks, loop) in sequences.items():
-        present = [pose for pose in poses if pose in rotations]
-        if present:
-            animations["animation.fire_dragon." + name] = sequence_animation(present, rotations, frame_ticks, loop)
-    write_json(assets_dir / "animations" / "fire_dragon.animation.json", {"format_version": "1.8.0", "animations": animations})
-    print("Converted %d poses, %d cubes, %d animations" % (len(paths), len(reference), len(animations)))
+    animation_count = 0
+    for gender in ("male", "female"):
+        base_pose = "base_" + gender
+        if base_pose not in rotations:
+            continue
+        gender_rotations = subtract_base_rotations(rotations, rotations[base_pose])
+        animations = {}
+        for pose in ("ground", "hovering", "flying", "diving", "sitting", "sleeping", "swimming", "dead", "attack_tackle", "sitting_shoulder"):
+            if pose in gender_rotations:
+                animations["animation.fire_dragon." + pose] = pose_animation(gender_rotations[pose], pose not in ("dead", "attack_tackle"), 1.0)
+        for pose_gender in ("male", "female"):
+            pose = "base_" + pose_gender
+            if pose in gender_rotations:
+                animations["animation.fire_dragon.ground_" + pose_gender] = pose_animation(gender_rotations[pose], True, 1.0)
+        for name, (poses, frame_ticks, loop) in sequences.items():
+            present = [pose for pose in poses if pose in gender_rotations]
+            if present:
+                animations["animation.fire_dragon." + name] = sequence_animation(present, gender_rotations, frame_ticks, loop)
+        write_json(assets_dir / "animations" / ("fire_dragon_" + gender + ".animation.json"), {"format_version": "1.8.0", "animations": animations})
+        animation_count = len(animations)
+    print("Converted %d poses, %d cubes, %d animations per gender" % (len(paths), len(reference), animation_count))
 
 
 if __name__ == "__main__":

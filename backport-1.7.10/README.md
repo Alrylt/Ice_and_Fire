@@ -41,7 +41,7 @@ Use the egg to summon a dragon, then try the controls below. Compilation, asset 
 python3 tools/convert_tabula.py src/main/tabula/firedragon src/main/resources/assets/iceandfire
 ```
 
-The converter reads the 57 original Tabula poses, validates their shared 104-cube geometry, writes male and female GeckoLib models, and generates 22 state and attack animations.
+The converter reads the 57 original Tabula poses, validates their shared 104-cube geometry, writes male and female GeckoLib models, and generates 22 state and attack animations per gender. Animation rotations are deltas from each base pose because GeckoLib adds them to the model's initial rotations.
 
 ## Current controls
 

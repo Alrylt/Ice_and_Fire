@@ -10,6 +10,11 @@ import net.minecraft.util.ResourceLocation;
 
 import org.junit.jupiter.api.Test;
 
+import com.eliotlash.mclib.math.IValue;
+
+import software.bernie.geckolib3.core.builder.Animation;
+import software.bernie.geckolib3.core.keyframe.BoneAnimation;
+import software.bernie.geckolib3.core.keyframe.KeyFrame;
 import software.bernie.geckolib3.file.AnimationFile;
 import software.bernie.geckolib3.file.AnimationFileLoader;
 import software.bernie.geckolib3.file.GeoModelLoader;
@@ -27,10 +32,14 @@ public class FireDragonAssetsTest {
 
     @Test
     public void loadsAllAnimations() {
-        File file = new File("src/main/resources/assets/iceandfire/animations/fire_dragon.animation.json");
-        ResourceLocation location = new ResourceLocation(
-            IceAndFireBackport.MODID,
-            "animations/fire_dragon.animation.json");
+        assertAnimations("male");
+        assertAnimations("female");
+    }
+
+    private void assertAnimations(String gender) {
+        String path = "animations/fire_dragon_" + gender + ".animation.json";
+        File file = new File("src/main/resources/assets/iceandfire/" + path);
+        ResourceLocation location = new ResourceLocation(IceAndFireBackport.MODID, path);
         AnimationFile animations = AnimationFileLoader.getInstance()
             .loadAllAnimations(MolangRegistrar.getParser(), file, location);
         assertEquals(
@@ -40,6 +49,32 @@ public class FireDragonAssetsTest {
         assertNotNull(animations.getAnimation("animation.fire_dragon.walk"));
         assertNotNull(animations.getAnimation("animation.fire_dragon.fly"));
         assertNotNull(animations.getAnimation("animation.fire_dragon.stream"));
+        assertBasePoseDeltas(animations, gender);
+    }
+
+    private void assertBasePoseDeltas(AnimationFile animations, String gender) {
+        Animation animation = animations.getAnimation("animation.fire_dragon.ground_" + gender);
+        assertNotNull(animation);
+        for (BoneAnimation bone : animation.boneAnimations) {
+            assertZeroFrames(bone.rotationKeyFrames.xKeyFrames);
+            assertZeroFrames(bone.rotationKeyFrames.yKeyFrames);
+            assertZeroFrames(bone.rotationKeyFrames.zKeyFrames);
+        }
+    }
+
+    private void assertZeroFrames(List<KeyFrame<IValue>> frames) {
+        for (KeyFrame<IValue> frame : frames) {
+            assertEquals(
+                0.0D,
+                frame.getStartValue()
+                    .get(),
+                1.0E-6D);
+            assertEquals(
+                0.0D,
+                frame.getEndValue()
+                    .get(),
+                1.0E-6D);
+        }
     }
 
     private void assertModel(String gender) {
