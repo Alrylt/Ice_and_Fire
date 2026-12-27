@@ -94,6 +94,7 @@ public class EntityFireDragon extends EntityTameable implements IAnimatable, IAn
     @Override
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
+        getAttributeMap().registerAttribute(SharedMonsterAttributes.attackDamage);
         getEntityAttribute(SharedMonsterAttributes.maxHealth).setBaseValue(120.0D);
         getEntityAttribute(SharedMonsterAttributes.movementSpeed).setBaseValue(0.35D);
         getEntityAttribute(SharedMonsterAttributes.attackDamage).setBaseValue(10.0D);
