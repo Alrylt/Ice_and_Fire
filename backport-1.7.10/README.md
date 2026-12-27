@@ -14,7 +14,26 @@ cd backport-1.7.10
 ./gradlew build
 ```
 
-The `buildGeckolib` task builds the submodule automatically. The development runtime also needs the unofficial GeckoLib 1.7.10 mod; a production installation needs its obfuscated jar.
+The `buildGeckolib` task builds the submodule automatically. The development runtime also needs the unofficial GeckoLib 1.7.10 mod; a production installation needs its obfuscated jar. The build verifies that both production jars declare Minecraft 1.7.10 in `mcmod.info`.
+
+## Test in Minecraft
+
+Install Forge 10.13.4.1614 for Minecraft 1.7.10. Java 8 is the expected runtime for this classic Forge installation; the build itself requires JDK 17. After running `./gradlew build`, copy these two files into the Forge `mods` directory:
+
+- `build/libs/iceandfire-0.1.0.jar`
+- `geckolib/build/libs/geckolib3-0.0.0.jar`
+
+Do not copy the `-dev.jar` or `-sources.jar` files. Start the Forge 1.7.10 profile and create a creative world. The items are in the Ice and Fire creative tab, or they can be given with:
+
+```text
+/give @p iceandfire:fire_dragon_egg_red 1
+/give @p iceandfire:dragon_meal 64
+/give @p iceandfire:dragon_stick_fire 1
+/give @p iceandfire:dragon_flute 1
+/give @p minecraft:saddle 1
+```
+
+Use the egg to summon a dragon, then try the controls below. Compilation, asset parser tests, and jar metadata checks pass; an actual Minecraft client/server smoke test has not been performed yet.
 
 ## Regenerate dragon assets
 

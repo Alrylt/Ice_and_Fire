@@ -1,11 +1,13 @@
 def geckolibJar = file('geckolib/build/libs/geckolib3-0.0.0-dev.jar')
+def geckolibProductionJar = file('geckolib/build/libs/geckolib3-0.0.0.jar')
+def geckolibMetadataScript = file('gradle/fix-geckolib-mcversion.gradle')
 
 tasks.register('buildGeckolib', Exec) {
     group = 'build'
     description = 'Builds the pinned GeckoLib 1.7.10 submodule'
     workingDir = file('geckolib')
     def windows = System.getProperty('os.name').toLowerCase().contains('windows')
-    commandLine(windows ? 'gradlew.bat' : './gradlew', 'build', '--no-daemon')
+    commandLine(windows ? 'gradlew.bat' : './gradlew', 'build', '--no-daemon', '--init-script', geckolibMetadataScript.absolutePath)
     environment 'VERSION', '0.0.0'
     inputs.files(fileTree('geckolib') {
         include 'src/**'
@@ -15,7 +17,8 @@ tasks.register('buildGeckolib', Exec) {
         include 'gradle.properties'
         include 'core/gradle.properties'
     })
-    outputs.file(geckolibJar)
+    inputs.file(geckolibMetadataScript)
+    outputs.files(geckolibJar, geckolibProductionJar)
 }
 
 tasks.named('compileJava') {
@@ -24,6 +27,44 @@ tasks.named('compileJava') {
 
 tasks.named('compileTestJava') {
     dependsOn 'buildGeckolib'
+}
+
+tasks.register('verifyProductionMetadata') {
+    group = 'verification'
+    description = 'Checks the Minecraft version in both production mod jars'
+    dependsOn 'reobfJar', 'buildGeckolib'
+    doLast {
+        def mainJar = tasks.named('reobfJar').get().archiveFile.get().asFile
+        [mainJar, geckolibProductionJar].each { jarFile ->
+            if (!jarFile.isFile()) {
+                throw new GradleException("Missing production jar: ${jarFile}")
+            }
+            def zipFile = new java.util.zip.ZipFile(jarFile)
+            try {
+                def entry = zipFile.getEntry('mcmod.info')
+                if (entry == null) {
+                    throw new GradleException("Missing mcmod.info in ${jarFile}")
+                }
+                def stream = zipFile.getInputStream(entry)
+                def text
+                try {
+                    text = stream.getText('UTF-8')
+                } finally {
+                    stream.close()
+                }
+                def metadata = new groovy.json.JsonSlurper().parseText(text)
+                if (metadata[0].mcversion != '1.7.10') {
+                    throw new GradleException("Expected mcversion 1.7.10 in ${jarFile}, got ${metadata[0].mcversion}")
+                }
+            } finally {
+                zipFile.close()
+            }
+        }
+    }
+}
+
+tasks.named('build') {
+    dependsOn 'verifyProductionMetadata'
 }
 
 dependencies {

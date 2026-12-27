@@ -1,0 +1,13 @@
+allprojects {
+    afterEvaluate { project ->
+        if (project == rootProject) {
+            project.tasks.matching { it.name == 'processResources' }.configureEach {
+                filesMatching('mcmod.info') {
+                    filter { line ->
+                        line.replace("extension 'minecraft' property 'mcVersion'", '1.7.10')
+                    }
+                }
+            }
+        }
+    }
+}
