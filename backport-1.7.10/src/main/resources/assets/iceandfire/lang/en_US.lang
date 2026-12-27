@@ -1,0 +1,10 @@
+itemGroup.iceandfire=Ice and Fire
+entity.iceandfire.FireDragon.name=Fire Dragon
+entity.FireDragon.name=Fire Dragon
+item.iceandfire.fire_dragon_egg_red.name=Red Fire Dragon Egg
+item.iceandfire.fire_dragon_egg_green.name=Green Fire Dragon Egg
+item.iceandfire.fire_dragon_egg_bronze.name=Bronze Fire Dragon Egg
+item.iceandfire.fire_dragon_egg_gray.name=Gray Fire Dragon Egg
+item.iceandfire.dragon_meal.name=Dragon Meal
+item.iceandfire.dragon_stick_fire.name=Fire Dragon Stick
+item.iceandfire.dragon_flute.name=Dragon Flute

@@ -1,0 +1,40 @@
+def geckolibJar = file('geckolib/build/libs/geckolib3-0.0.0-dev.jar')
+
+tasks.register('buildGeckolib', Exec) {
+    group = 'build'
+    description = 'Builds the pinned GeckoLib 1.7.10 submodule'
+    workingDir = file('geckolib')
+    def windows = System.getProperty('os.name').toLowerCase().contains('windows')
+    commandLine(windows ? 'gradlew.bat' : './gradlew', 'build', '--no-daemon')
+    environment 'VERSION', '0.0.0'
+    inputs.files(fileTree('geckolib') {
+        include 'src/**'
+        include 'core/src/**'
+        include '*.gradle'
+        include 'core/*.gradle'
+        include 'gradle.properties'
+        include 'core/gradle.properties'
+    })
+    outputs.file(geckolibJar)
+}
+
+tasks.named('compileJava') {
+    dependsOn 'buildGeckolib'
+}
+
+tasks.named('compileTestJava') {
+    dependsOn 'buildGeckolib'
+}
+
+dependencies {
+    devOnlyNonPublishable files(geckolibJar)
+
+    testImplementation files(geckolibJar)
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.6.2'
+    testImplementation 'org.junit.jupiter:junit-jupiter-params:5.6.2'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.6.2'
+
+    test {
+        useJUnitPlatform()
+    }
+}

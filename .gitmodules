@@ -1,0 +1,3 @@
+[submodule "geckolib-1.7.10"]
+	path = backport-1.7.10/geckolib
+	url = https://github.com/Goodbird-git/Geckolib-Unofficial-1.7.10.git

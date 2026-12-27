@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "iceandfire",
+    "name": "Ice and Fire - Fire Dragon Backport",
+    "description": "Backport of the Ice and Fire fire dragon to Minecraft 1.7.10 using GeckoLib.",
+    "version": "${modVersion}",
+    "mcversion": "${minecraftVersion}",
+    "url": "https://github.com/Alrylt/Ice_and_Fire",
+    "authorList": ["Alexthe666", "Alrylt"],
+    "dependencies": ["geckolib3"]
+  }
+]

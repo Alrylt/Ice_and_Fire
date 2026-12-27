@@ -1,0 +1,17 @@
+{
+  "mobs.dragon.fire.adult_idle_0": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_idle_0"]},
+  "mobs.dragon.fire.adult_idle_1": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_idle_1"]},
+  "mobs.dragon.fire.adult_idle_2": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_idle_2"]},
+  "mobs.dragon.fire.adult_idle_3": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_idle_3"]},
+  "mobs.dragon.fire.adult_hurt_0": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_hurt_0"]},
+  "mobs.dragon.fire.adult_hurt_1": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_hurt_1"]},
+  "mobs.dragon.fire.adult_hurt_2": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_hurt_2"]},
+  "mobs.dragon.fire.adult_die_0": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_die_0"]},
+  "mobs.dragon.fire.adult_roar_0": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_roar_0"]},
+  "mobs.dragon.fire.adult_roar_1": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/adult_roar_1"]},
+  "mobs.dragon.fire.breath": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/fire/breath"]},
+  "mobs.dragon.flight_0": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/flight_0"]},
+  "mobs.dragon.flight_1": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/flight_1"]},
+  "mobs.dragon.flight_2": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/flight_2"]},
+  "mobs.dragon.flight_3": {"category": "neutral", "sounds": ["iceandfire:mobs/dragon/flight_3"]}
+}
